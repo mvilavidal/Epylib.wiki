@@ -1,0 +1,35 @@
+## Introduction
+
+Epylib is an open-source Python software for exploring, visualizing, and analyzing human intracranial EEG recordings from drug-resistant epilepsy patients.
+
+Apart from this wiki, the script `tutorial.py` provides three comprehensive examples of the package functionality. For the first example, the script import simulated SEEG recordings from the folder `data/`. In the the second and third examples we analyze real power time courses during ictal epochs. The real data along with a description can be found in OSF (https://osf.io/nmxfy/). Download the folder 'power_hdf5' and place it in the same folder that contains the file 'tutorial.py'
+
+For a more detailed and technical description of the algorithms implemented in this package, please refer to
+
+Vila-Vidal, M., Principe, A., Ley, M., Deco, G., Campo, A. T., & Rocamora, R. (2017). Detection of recurrent activation patterns across focal seizures: Application to seizure onset zone identification. *Clinical Neurophysiology*, 128(6), 977-985. (https://doi.org/10.1016/j.clinph.2017.03.040)
+
+
+## Dependencies
+
+Epylib uses the HDF5 binary data format. Please install the h5py package (https://www.h5py.org/).
+
+Additionally, epylib can automatically import recordings stored in EDF files. To enable this functionality the python library pyEDFlib needs to be installed (https://pyedflib.readthedocs.io).
+
+## Installation
+
+Download the folder epylib and add the containing directory in the search path (you can use the variable `sys.path`).
+
+
+## Citing
+
+If you use the source code, please make sure to reference both the package and the paper:
+
+x
+
+Vila-Vidal, M., Principe, A., Ley, M., Deco, G., Campo, A. T., & Rocamora, R. (2017). Detection of recurrent activation patterns across focal seizures: Application to seizure onset zone identification. *Clinical Neurophysiology*, 128(6), 977-985. (https://doi.org/10.1016/j.clinph.2017.03.040)
+
+
+## License
+
+Epylib is a free open-source software released under the General Public License version 2.
+
