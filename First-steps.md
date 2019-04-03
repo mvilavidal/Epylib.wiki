@@ -1,7 +1,7 @@
 The class eegdata is the basic class for (S)EEG data pre-processing and analysis. It contains several attributes and methods to import EEG recordings from different file formats (.txt, .mat, .edf, .hdf5)
 
 
-## Reading and basic functions
+## Importing (S)EEG recordings
 
 First create an instance of the class eegdata:
 
@@ -37,7 +37,9 @@ pw.channellabels # channel labels
 ```
 
 
-### Methods
+## Visualizing and pre-processing (S)EEG recordings
+
+The class `eegdata` contains methods to filter 
 
 `x.notch_filter()` will apply a notch filter at 50 Hz and its multiples.
 
