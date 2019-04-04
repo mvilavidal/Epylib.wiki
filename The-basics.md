@@ -1,3 +1,5 @@
+# The class eegdata: metadata and methods
+
 The class eegdata is the basic class for (S)EEG data pre-processing and analysis. It contains several attributes and methods to import EEG recordings from different file formats (.txt, .mat, .edf, .hdf5). In this section, we briefly described how to use this class. The commands shown here correspond to the first example of the script `tutorial.py`.
 
 
