@@ -7,7 +7,7 @@ First create an instance of the class eegdata:
 
 ```
 import epylab as epy
-x=epy.eegdata()
+eeg=epy.eegdata()
 ```
 
 Read simulated SEEG recordings in HDF format from the folder 'data':
@@ -20,67 +20,86 @@ eeg.loadHDF5('data/'+filename)
 The object ```eeg``` contains several attributes that can be explored using the following command:
 
 ```
-x.__dict__
+eeg.__dict__
 ```
 
-In particular, the recordings are stored in ```x.data``` as a numpy array. Each row of the matrix contains the time series of one recording site.
+In particular, the recordings are stored in ```eeg.data``` as a numpy array. Each row of the matrix contains the time series of one recording site.
 
 Other attribues:
 
 ```
-pw.channels      # number of channels
-pw.samples       # number of time points
-pw.sampling      # sampling rate
-pw.span          # time span of the whole recording in seconds
-pw.subject       # subject id
-pw.seizure       # seizure id
-pw.filename      # filename
-pw.channellabels # channel labels
+eeg.channels      # number of channels
+eeg.samples       # number of time points
+eeg.sampling      # sampling rate
+eeg.span          # time span of the whole recording in seconds
+eeg.subject       # subject id
+eeg.seizure       # seizure id
+eeg.filename      # filename
+eeg.channellabels # channel labels
 ```
+
+Execute the following commands to see the number of channels, the sampling rate and the number of time points stored in `eeg`.
+
+```
+print eeg.channels,eeg.samples
+print eeg.sampling
+```
+
 
 
 ## Visualization and pre-processing
 
 The class `eegdata` contains methods to visualize and pre-process the data.
 
-### Filters
+### Pre-processing
 
-The command `x.notch_filter()` applies a notch filter at 50 Hz and its multiples to remove the effect of the alternate current. Additionaly, the data can be bandpass filtered in the frequency range `[low,high]` using the following command: `x.bandpass(lowpass,highpass)`.
+The command `eeg.notch_filter()` applies a notch filter at 50 Hz and its multiples to remove the effect of the alternate current. Additionaly, the data can be bandpass filtered in the frequency range `[low,high]` using the following command: `eeg.bandpass(lowpass,highpass)`. After filtering a new attribute `eeg.filter` will sequentially store the information of the applied filters.
 
-The command
+The sampling frequency is stored in `eeg.sampling`. In some cases, it might be useful to perform a downsampling before proceeding with the analysis or visualization. The recordings can be resampled at a sampling frequency `samplingNEW` with: `eeg.downsample(samplingNEW)`.
 
-    def cut(self, channels=None, startt=None, endt=None):
-    def downsample(self,newsampling):
+Finally, imagine that you have a recording from 20 channels with a total time span of 30 s. And say that you want to extract a chunk from 3 to 17 seconds for channels 0,1,2,15. This can be done with:
 
+```
+t1=3
+t2=17
+C=[0,1,2,15]
+eeg2=eeg.cut(channels=C, startt=t1, endt=t2)
+```
 
 
 ### Vizualization
 
-    def ps(self,channels=None):
-
-
+The class `eegdata` incorporates a method to facilitate the visualization of the (S)EEG recordings. The command
 
 ```
-channels=[0,2,4,5]
-x.plot(channels)
+C=[0,1,2,11,13]
+eeg.plot(channels=C)
 ```
 
-will produce a plot showing the signals recorded by channels 0, 2, 4, 5.
-
-If no channels are specified in ```x.plot()``` all channels will be displayed. The user can specifiy the period of interest:
+produces a plot showing the signals recorded by the channels in C. If no channels are specified all signals will be displayed. Additionally, a subperiod of interest can be specified with the arguments `startt` and `endt` (in seconds):
 
 ```
-x.plot(channels,startt=3,endt=15)
+eeg.plot(channels,startt=10,endt=13)
 ```
 
-The resulting plot will show the signals from the selected channels between t=3 s and t= 15 s.
+If channel labels are automatically stored in `eeg.channellabels` or are manually introduced by the user, the optional argument `usechlabels` can be set to `True` to have those labels appear in the plot instead of the array indices:
 
 ```
-eeg.ps(channels=[0,34])
+eeg.plot(channels,startt=10,endt=13,usechlabels=True)
 ```
 
-will plot the power spectrum of channels 0 and 34. If no channels are specified all channels will be displayed.
+![Raw signals](https://raw.githubusercontent.com/mvilavidal/Epylib/master/images/eegplot.png)
 
 
+Finally,
 
+```
+eeg.ps(channels=[1,2])
+```
+
+will plot the power spectrum of channels 1 and 2:
+
+![Power spectrum](https://raw.githubusercontent.com/mvilavidal/Epylib/master/images/eegps.png)
+
+If no channels are specified all channels will be displayed.
 
