@@ -47,3 +47,7 @@ Summation over the first axis will return the total power carried between 3 and 
 ```
 pw_s=pw.sum(axis=0)
 ```
+
+## The TC-plot
+
+![TCplot](https://raw.githubusercontent.com/mvilavidal/Epylib/master/images/tcplot.png)
