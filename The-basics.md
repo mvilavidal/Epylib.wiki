@@ -88,7 +88,7 @@ If channel labels are automatically stored in `eeg.channellabels` or are manuall
 eeg.plot(channels,startt=10,endt=13,usechlabels=True)
 ```
 
-![Raw signals](https://raw.githubusercontent.com/mvilavidal/Epylib/master/images/eegplot.png)
+![Raw signals](https://raw.githubusercontent.com/mvilavidal/Epylib/master/images/eeg_plot.png)
 
 
 Finally,
@@ -99,7 +99,7 @@ eeg.ps(channels=[1,2])
 
 will plot the power spectrum of channels 1 and 2:
 
-![Power spectrum](https://raw.githubusercontent.com/mvilavidal/Epylib/master/images/eegps.png)
+![Power spectrum](https://raw.githubusercontent.com/mvilavidal/Epylib/master/images/eeg_ps.png)
 
 If no channels are specified all channels will be displayed.
 
