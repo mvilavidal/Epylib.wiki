@@ -22,7 +22,7 @@ epy.tfplot(10*np.log(pw[ch,:,:]),clabel='Power (dB)')
 ![Hilbert spectrogram](https://raw.githubusercontent.com/mvilavidal/Epylib/master/images/spectrogram.png)
 
 
-## The TC-plot
+## The TC-plot representation
 
 
 Summation of all power values in 'pw' over the frequency axis (axis=1) will return the total power carried between 1 and 150 Hz:
@@ -33,7 +33,10 @@ pwBroad=pw.sum(axis=1)
 
 Note that particularizing this summation over specific indices results in band-limited power. The resulting matrix can be visualized using the so-called TC-plot, that depicts the time course of power values using a color code: `epy.tcplot(pwBroad,usechlabels=True)`.
 
-Here we show an example from a
+
+In the second example of `tutorial.py` we analyze real power time courses during ictal epochs. The dataset and a detailed description can be found in OSF (https://osf.io/nmxfy/). Each file contains the instantaneous power time courses at different recording sites during an ictal event. Recordings comprise the ictal epoch along with 60 seconds of pre- and post-ictal activity shown for comparison. Each seizure is represented in 5 different frequency bands.
+
+As an example, we show here the TC-plot representation of the first seizure in broadband:
 
 ![TCplot](https://raw.githubusercontent.com/mvilavidal/Epylib/master/images/tcplot.png)
 
