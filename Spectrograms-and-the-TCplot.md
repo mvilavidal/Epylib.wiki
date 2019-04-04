@@ -1,5 +1,3 @@
-## Spectrogram and total power in the f-bands of interest
-
 To compute the spectrogram of channel 54 from 5 to 7Hz use the function
 
 ```
