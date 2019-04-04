@@ -107,7 +107,7 @@ If no channels are specified all channels will be displayed.
 
 
 
-# The MetaArray
+# The class MetaArray
 
 `MetaArray` is a subclass of the numpy `ndarray` class with extended metadata functionality.
 
