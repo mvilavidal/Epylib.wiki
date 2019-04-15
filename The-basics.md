@@ -8,7 +8,7 @@ The class eegdata is the basic class for (S)EEG data pre-processing and analysis
 First create an instance of the class eegdata:
 
 ```
-import epylab as epy
+import epylib as epy
 eeg=epy.eegdata()
 ```
 
